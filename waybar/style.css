@@ -1,7 +1,7 @@
 * {
     border: none;
     border-radius: 0;
-    font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-family: "ComicShannsMono Nerd Font", "Font Awesome 6 Free", sans-serif;
     font-size: 13px;
     font-weight: bold;
     min-height: 0;
@@ -20,6 +20,7 @@ window#waybar {
 #bluetooth,
 #network,
 #cpu,
+#battery,
 #memory,
 #tray {
     background-color: #fff0f5;
@@ -65,4 +66,23 @@ window#waybar {
 #pulseaudio:hover,
 #bluetooth:hover {
     background-color: #f2b6c9;
+}
+
+#battery.charging,
+#battery.plugged {
+    background-color: #d8f3dc;
+    border-color: #b7e4c7;
+    color: #1b4332;
+}
+
+#battery.warning {
+    background-color: #ffddd2;
+    border-color: #e85d04;
+    color: #6a040f;
+}
+
+#battery.critical:not(.charging) {
+    background-color: #ffb5a7;
+    border-color: #f72585;
+    color: #7209b7;
 }

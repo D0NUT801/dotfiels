@@ -2,22 +2,9 @@
 ---- MONITORS ----
 ------------------
 
-hl.monitor({
-    output   = "eDP-1",
-    disabled  = true
-})
-hl.monitor({
-    output   = "DP-1",
-    mode     = "preferred",
-    position = "0x0",
-    scale    = "auto",
-})
-hl.monitor({
-    output   = "HDMI-A-1",
-    mode     = "preferred",
-    position = "1920x0",
-    scale    = "auto",
-})
+hl.monitor({ output = "desc:AOC 24G2W1G3- WUBP7HA011597", mode = "1920x1080@60", position = "0x0",    scale = 1 })
+hl.monitor({ output = "eDP-1",                            mode = "1920x1080@60", position = "1920x0", scale = 1 })
+hl.monitor({ output = "desc:AOC 24G2W1G3- WUBP7HA011584", mode = "1920x1080@60", position = "3840x0", scale = 1 })
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -37,17 +24,23 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("waybar")
 	hl.exec_cmd("hyprpaper")
 	hl.exec_cmd("udiskie")
+    hl.exec_cmd("hyprctl setcursor Kitty 24")
 	hl.exec_cmd("swaync")
+    hl.exec_cmd("hypridle")
+	hl.exec_cmd("solaar --window=hide")
 	hl.exec_cmd("wl-paste --type text --watch cliphist store")
 	hl.exec_cmd("wl-paste --type image --watch cliphist store")
+	lh.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
 end)
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------
 
+hl.env("XCURSOR_THEME", "Kitty")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
-
+--hl.env("QT_QPA_PLATFORMTHEME", "qt5ct")
+--hl.env("QT_STYLE_OVERRIDE", "kvantum")
 
 -----------------------
 ----- PERMISSIONS -----
@@ -125,23 +118,14 @@ hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1} 
 
 hl.curve("easy",           { type = "spring", mass = 1, stiffness = 238.1191, dampening = 24.21279333 })
 
-hl.animation({ leaf = "global",        enabled = true,  speed = 10,   bezier = "default" })
-hl.animation({ leaf = "border",        enabled = true,  speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows",       enabled = true,  speed = 4.79, spring = "easy" })
-hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 4.1,  spring = "easy",         style = "popin 87%" })
-hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 1.49, bezier = "linear",       style = "popin 87%" })
-hl.animation({ leaf = "fadeIn",        enabled = true,  speed = 1.73, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeOut",       enabled = true,  speed = 1.46, bezier = "almostLinear" })
-hl.animation({ leaf = "fade",          enabled = true,  speed = 3.03, bezier = "quick" })
-hl.animation({ leaf = "layers",        enabled = true,  speed = 3.81, bezier = "easeOutQuint" })
-hl.animation({ leaf = "layersIn",      enabled = true,  speed = 4,    bezier = "easeOutQuint", style = "fade" })
-hl.animation({ leaf = "layersOut",     enabled = true,  speed = 1.5,  bezier = "linear",       style = "fade" })
-hl.animation({ leaf = "fadeLayersIn",  enabled = true,  speed = 1.79, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeLayersOut", enabled = true,  speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces",    enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 1.21, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "quick" })
+hl.animation({ leaf = "global",     enabled = true, speed = 10,  bezier = "default" })
+hl.animation({ leaf = "border",     enabled = true, speed = 5,   bezier = "easeOutQuint" })
+hl.animation({ leaf = "windowsIn",  enabled = true, speed = 4,   bezier = "easeOutQuint", style = "popin 90%" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 2.5, bezier = "quick",        style = "popin 90%" })
+hl.animation({ leaf = "windowsMove",enabled = true, speed = 4,   bezier = "easeOutQuint" })
+hl.animation({ leaf = "fade",       enabled = true, speed = 3,   bezier = "quick" })
+hl.animation({ leaf = "layers",     enabled = true, speed = 3,   bezier = "easeOutQuint", style = "fade" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 4,   bezier = "easeOutQuint", style = "slide" })
 
 hl.config({
     dwindle = {
@@ -175,7 +159,7 @@ hl.config({
         follow_mouse = 1,
 
         sensitivity = 1,
-	accel_profile = adaptive,
+	accel_profile = "adaptive",
 	force_no_accel = false,
 
         touchpad = {
@@ -191,13 +175,14 @@ hl.config({
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
-local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
+local closeWindowBind = hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
@@ -239,6 +224,12 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
 
+
+hl.layer_rule({
+    name    = "fuzzel-no-anim",
+    match   = { namespace = "^launcher$" },
+    no_anim = true,
+})
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
@@ -330,3 +321,4 @@ hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("cliphist list | fuzzel -d | cliphist
 -- Screenshots (PrintScreen & Shift + PrintScreen)
 hl.bind("Print", hl.dsp.exec_cmd("bash -c 'mkdir -p ~/Pictures/Screenshots && FILE=~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png && grim -g \"$(slurp)\" \"$FILE\" && wl-copy < \"$FILE\"'"))
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd("bash -c 'mkdir -p ~/Pictures/Screenshots && FILE=~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png && grim \"$FILE\" && wl-copy < \"$FILE\"'"))
+

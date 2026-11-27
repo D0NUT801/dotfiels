@@ -48,10 +48,10 @@ fi
 
 # Modern eza replacement for ls
 if command -v eza &>/dev/null; then
-    alias ls="eza --icons"
-    alias ll="eza --icons -l"
-    alias la="eza --icons -la"
-    alias tree="eza --icons --tree"
+    alias ls="eza --icons=auto"
+    alias ll="eza --icons=auto -l"
+    alias la="eza --icons=auto -la"
+    alias tree="eza --icons=auto --tree"
 fi
 
 # Yazi CWD Wrapper (changes shell directory on exit)
@@ -96,3 +96,6 @@ ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=#e65575,underline'
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#8c7b9e'
 bindkey '^F' forward-word
 
+if [[ -z $DISPLAY && -z $WAYLAND_DISPLAY && $(tty) == /dev/tty3 ]]; then
+  exec cage -s -- kitty --start-as=fullscreen
+fi

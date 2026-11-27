@@ -9,7 +9,7 @@
 
     "modules-left": ["hyprland/workspaces", "hyprland/window"],
     "modules-center": ["clock"],
-    "modules-right": ["pulseaudio", "network", "bluetooth", "memory", "cpu", "tray"],
+    "modules-right": ["pulseaudio", "network", "bluetooth", "memory", "cpu", "battery", "tray"],
 
     "hyprland/workspaces": {
         "disable-scroll": true,
@@ -17,12 +17,28 @@
         "format": "{name}"
     },
 
+    "custom/minimize": {
+        "format": "󰖰",
+        "tooltip": false,
+        "on-click": "hyprctl dispatch movetoworkspacesilent special:minimized"
+    },
+
+    "custom/maximize": {
+        "format": "󰖯",
+        "tooltip": false,
+        "on-click": "hyprctl dispatch fullscreen 1"
+    },
+
+    "custom/close": {
+        "format": "󰅖",
+        "tooltip": false,
+        "on-click": "hyprctl dispatch killactive"
+    },
+
     "hyprland/window": {
         "format": "{}",
         "max-length": 40
-    },
-
-    "clock": {
+    },    "clock": {
         "format": "󰥔 {:%I:%M %p  󰃭 %b %d}",
         "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
     },
@@ -55,7 +71,17 @@
         "format": " {usage}%",
         "interval": 2
     },
-
+	"battery": {
+	    "states": {
+		"warning": 30,
+		"critical": 15
+	    },
+	    "format": "{icon} {capacity}%",
+	    "format-charging": "󰂄 {capacity}%",
+	    "format-plugged": " {capacity}%",
+	    "format-alt": "{icon} {time}",
+	    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+	},
     "memory": {
         "format": " {percentage}%",
         "interval": 2
