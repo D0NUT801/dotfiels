@@ -38,8 +38,8 @@ bindkey '^[[A' up-line-or-beginning-search
 bindkey '^[[B' down-line-or-beginning-search
 
 # --- 5. Modern Aliases & Wrappers ---
-alias vim="nvim"
-alias vi="nvim"
+export EDITOR="emacsclient -t -a ''"
+export VISUAL="emacsclient -c -a ''"
 
 # Smart bat replacement for cat
 if command -v bat &>/dev/null; then

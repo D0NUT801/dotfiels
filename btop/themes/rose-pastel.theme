@@ -1,0 +1,79 @@
+# Main background (empty lets your #fff0f5 Kitty background/transparency show through)
+theme[main_bg]=""
+
+# Main text & titles (#4a1c2d burgundy ink from kitty/waybar)
+theme[main_fg]="#4a1c2d"
+theme[title]="#4a1c2d"
+
+# Highlight color for keyboard shortcuts
+theme[hi_fg]="#cc4b7d"
+
+# Selected item in processes box
+theme[selected_bg]="#f2b6c9"
+theme[selected_fg]="#2b0f1a"
+
+# Inactive/disabled text
+theme[inactive_fg]="#664d53"
+
+# Text on top of graphs
+theme[graph_text]="#4a1c2d"
+
+# Background of percentage meters
+theme[meter_bg]="#f7d2db"
+
+# Misc process text
+theme[proc_misc]="#6953b8"
+
+# Box outlines (Rose, Lavender, Blue, Crimson from your ANSI palette)
+theme[cpu_box]="#e06c9f"
+theme[mem_box]="#8a75d6"
+theme[net_box]="#3a7bc8"
+theme[proc_box]="#d94e72"
+
+# Box divider lines
+theme[div_line]="#d1b3be"
+
+# Temperature graph (Lavender -> Warm Amber -> Crimson)
+theme[temp_start]="#7a63be"
+theme[temp_mid]="#a86e32"
+theme[temp_end]="#d94e72"
+
+# CPU graph (Lavender -> Rose -> Deep Crimson)
+theme[cpu_start]="#8a75d6"
+theme[cpu_mid]="#e06c9f"
+theme[cpu_end]="#b53657"
+
+# Mem/Disk free meter
+theme[free_start]="#7a63be"
+theme[free_mid]="#8a75d6"
+theme[free_end]="#a594dc"
+
+# Mem/Disk cached meter
+theme[cached_start]="#24589e"
+theme[cached_mid]="#3a7bc8"
+theme[cached_end]="#6953b8"
+
+# Mem/Disk available meter
+theme[available_start]="#8a5320"
+theme[available_mid]="#a86e32"
+theme[available_end]="#df9c53"
+
+# Mem/Disk used meter
+theme[used_start]="#cc4b7d"
+theme[used_mid]="#e65575"
+theme[used_end]="#b53657"
+
+# Download graph
+theme[download_start]="#3a7bc8"
+theme[download_mid]="#7a63be"
+theme[download_end]="#8a75d6"
+
+# Upload graph
+theme[upload_start]="#e06c9f"
+theme[upload_mid]="#cc4b7d"
+theme[upload_end]="#b53657"
+
+# Process box gradient
+theme[process_start]="#7a63be"
+theme[process_mid]="#e06c9f"
+theme[process_end]="#b53657"
